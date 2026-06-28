@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Weather + News AI Dashboard</title>
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+<h1>🌦️ Weather + News AI Dashboard</h1>
+
+<div class="search-box">
+
+<input
+type="text"
+id="cityInput"
+placeholder="Enter City Name">
+
+<button
+id="searchBtn">
+
+Search
+
+</button>
+
+</div>
+
+</header>
+
+<div class="dashboard">
+
+<!-- LEFT -->
+
+<div>
+
+<div class="card weather-card">
+
+<div class="weather-header">
+
+<h2>
+
+Today's Weather in
+<span id="city">Mumbai</span>
+
+</h2>
+
+<div id="statusBadge"
+class="status-badge">
+
+🟢 Normal
+
+</div>
+
+</div>
+
+<div class="weather-top">
+
+<div class="weather-left">
+
+<div
+id="weatherIcon"
+class="weather-icon">
+
+☀️
+
+</div>
+
+<div>
+
+<h1 id="temp">
+
+--°C
+
+</h1>
+
+<p id="condition">
+
+Loading...
+
+</p>
+
+<p id="date"></p>
+
+</div>
+
+</div>
+
+<div class="weather-right">
+
+<div class="weather-info">
+
+<span>💧 Humidity</span>
+
+<strong
+id="humidity">
+
+--
+
+</strong>
+
+</div>
+
+<div class="weather-info">
+
+<span>💨 Wind</span>
+
+<strong
+id="wind">
+
+--
+
+</strong>
+
+</div>
+
+<div class="weather-info">
+
+<span>🌡 Feels Like</span>
+
+<strong
+id="feels">
+
+--
+
+</strong>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- AI -->
+
+<div class="card ai-card">
+
+<h2>
+
+🤖 AI Weather Assistant
+
+</h2>
+
+<div class="ai-input-box">
+
+<input
+id="aiQuestion"
+type="text"
+placeholder="Ask anything...">
+
+<button
+onclick="askAI()">
+
+Ask AI
+
+</button>
+
+</div>
+
+<div
+id="aiResponse"
+class="ai-response">
+
+Ask anything about today's weather...
+
+</div>
+
+</div>
+
+<!-- AI Recommendation -->
+
+<div class="card ai-card">
+
+<h2>
+
+✨ AI Smart Recommendations
+
+</h2>
+
+<div
+id="smartRecommendation"
+class="ai-response">
+
+Recommendations will appear here...
+
+</div>
+
+</div>
+
+<!-- Suggestions -->
+
+<div class="suggestion-grid">
+
+<div class="suggestion-card green">
+
+<h3>
+
+☔ Umbrella
+
+</h3>
+
+<p
+id="umbrellaBox">
+
+--
+
+</p>
+
+</div>
+
+<div class="suggestion-card orange">
+
+<h3>
+
+👕 Clothes
+
+</h3>
+
+<p
+id="clothBox">
+
+--
+
+</p>
+
+</div>
+
+<div class="suggestion-card blue">
+
+<h3>
+
+🚗 Travel
+
+</h3>
+
+<p
+id="travelBox">
+
+--
+
+</p>
+
+</div>
+
+<div class="suggestion-card purple">
+
+<h3>
+
+📋 Summary
+
+</h3>
+
+<p
+id="summaryBox">
+
+--
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="card news-card">
+
+<h2>
+
+📰 Top News
+
+</h2>
+
+<div
+id="newsBox">
+
+</div>
+
+<button
+id="moreNewsBtn">
+
+Read More News
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+
+</html>
