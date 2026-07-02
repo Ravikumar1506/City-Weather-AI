@@ -38,22 +38,14 @@ document.getElementById("aiResponse");
 const smartRecommendation =
 document.getElementById("smartRecommendation");
 
-// ================= API =================
-
 const NEWS_API_KEY =
 "2551951ca28e078237028c2d8f84568e";
 
 const OPENROUTER_API_KEY =
 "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";
 
-// ================= VARIABLES =================
-
 let latestNewsUrl = "#";
-
-// ================= SEARCH =================
-
 searchBtn.addEventListener("click",()=>{
-
 const cityName =
 cityInput.value.trim();
 
@@ -79,12 +71,8 @@ getWeather(cityInput.value.trim());
 
 });
 
-// ================= WEATHER =================
-
 async function getWeather(cityName){
-
 try{
-
 const response =
 await fetch(
 `https://wttr.in/${cityName}?format=j1`
@@ -133,11 +121,8 @@ current.weatherDesc[0].value
 );
 
 updateBadge();
-
 generateSuggestions();
-
 generateSmartRecommendation();
-
 getNews(cityName);
 
 }
@@ -151,8 +136,6 @@ alert("Weather API Error");
 }
 
 }
-
-// ================= WEATHER ICON =================
 
 function updateWeatherIcon(weather){
 
@@ -190,9 +173,6 @@ weatherIcon.innerHTML="🌤️";
 }
 
 }
-// =====================================
-// NEWS API
-// =====================================
 
 async function getNews(cityName){
 
@@ -266,10 +246,6 @@ newsBox.innerHTML="<h3>News API Error</h3>";
 
 }
 
-// =====================================
-// READ MORE BUTTON
-// =====================================
-
 document
 .getElementById("moreNewsBtn")
 .addEventListener("click",()=>{
@@ -282,14 +258,8 @@ window.open(latestNewsUrl,"_blank");
 
 });
 
-// =====================================
-// WEATHER STATUS BADGE
-// =====================================
-
 function updateBadge(){
-
 const t=parseInt(temp.innerText);
-
 const w=condition.innerText.toLowerCase();
 
 if(w.includes("rain")){
@@ -322,16 +292,8 @@ statusBadge.style.background="#16a34a";
 
 }
 
-
-
-// =====================================
-// SMART RECOMMENDATION
-// =====================================
-
 function generateSmartRecommendation(){
-
 const t=parseInt(temp.innerText);
-
 const w=condition.innerText.toLowerCase();
 
 let tips=[];
@@ -377,10 +339,6 @@ smartRecommendation.innerHTML=
 tips.join("<br>");
 
 }
-
-// =====================================
-// WEATHER SUGGESTIONS
-// =====================================
 
 function generateSuggestions(){
 
@@ -446,9 +404,6 @@ Wind : ${wind.innerText}
 `;
 
 }
-// =====================================
-// AI ASSISTANT (OpenRouter)
-// =====================================
 
 async function askAI(){
 
